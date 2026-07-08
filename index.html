@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Suppress sandboxed iframe extension noise (e.g., MetaMask/Web3 wallets failing to connect inside sandboxed preview contexts)
+      window.addEventListener('error', function(e) {
+        const msg = e.message || '';
+        if (msg.includes('MetaMask') || msg.includes('metamask') || msg.includes('ethereum') || msg.includes('wallet')) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function(e) {
+        const reason = e.reason && e.reason.message || '';
+        if (reason.includes('MetaMask') || reason.includes('metamask') || reason.includes('ethereum') || reason.includes('wallet')) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
